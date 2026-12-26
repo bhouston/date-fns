@@ -38,6 +38,11 @@ import type { ConstructableDate, ContextFn, DateArg } from "../types.ts";
  * // Convert the timestamp to date:
  * const result = toDate(1392098430000)
  * //=> Tue Feb 11 2014 11:30:30
+ *
+ * @trusted
+ * @fresh
+ * @ensures date: implies(argument instanceof Date, Object.is(+result, +argument))
+ * @ensures number: implies(typeof argument === 'number', Object.is(+result, +new Date(argument)))
  */
 export function toDate<
   DateType extends Date | ConstructableDate,

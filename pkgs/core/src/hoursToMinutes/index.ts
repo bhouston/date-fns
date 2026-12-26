@@ -1,3 +1,4 @@
+import type { float64 } from "@rattlescript/core";
 import { minutesInHour } from "../constants/index.ts";
 
 /**
@@ -16,7 +17,12 @@ import { minutesInHour } from "../constants/index.ts";
  * // Convert 2 hours to minutes:
  * const result = hoursToMinutes(2)
  * //=> 120
+ *
+ * @ensures nan: Number.isNaN(result) === Number.isNaN(hours)
+ * @ensures whole: !Number.isFinite(result) || Number.isInteger(result)
+ * @ensures sign: implies(hours >= 0, result >= 0) && implies(hours <= 0, result <= 0)
+ * @ensures exact: implies(Number.isInteger(hours) && Math.abs(hours) <= 150119987579016, result === hours * 60)
  */
-export function hoursToMinutes(hours: number): number {
+export function hoursToMinutes(hours: float64): float64 {
   return Math.trunc(hours * minutesInHour);
 }

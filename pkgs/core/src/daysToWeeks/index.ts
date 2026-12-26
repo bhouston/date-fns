@@ -1,3 +1,4 @@
+import type { int } from "@rattlescript/core";
 import { daysInWeek } from "../constants/index.ts";
 
 /**
@@ -21,8 +22,11 @@ import { daysInWeek } from "../constants/index.ts";
  * // It uses trunc rounding:
  * const result = daysToWeeks(13)
  * //=> 1
+ *
+ * @ensures wholePart: Math.abs(result) * 7 <= Math.abs(days) && Math.abs(days) - Math.abs(result) * 7 < 7
+ * @ensures sign: implies(days >= 0, result >= 0) && implies(days <= 0, result <= 0)
  */
-export function daysToWeeks(days: number): number {
+export function daysToWeeks(days: int): int {
   const result = Math.trunc(days / daysInWeek);
   // Prevent negative zero
   return result === 0 ? 0 : result;

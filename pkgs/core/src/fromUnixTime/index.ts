@@ -1,3 +1,4 @@
+import type { float64 } from "@rattlescript/core";
 import { toDate } from "../toDate/index.ts";
 import type { ContextOptions } from "../types.ts";
 
@@ -27,9 +28,12 @@ export interface FromUnixTimeOptions<
  * // Create the date 29 February 2012 11:45:05:
  * const result = fromUnixTime(1330515905)
  * //=> Wed Feb 29 2012 11:45:05
+ *
+ * @fresh
+ * @ensures time: Object.is(+result, +new Date(unixTime * 1000))
  */
 export function fromUnixTime<DateType extends Date = Date>(
-  unixTime: number,
+  unixTime: float64,
   options?: FromUnixTimeOptions<DateType> | undefined,
 ): DateType {
   return toDate(unixTime * 1000, options?.in);

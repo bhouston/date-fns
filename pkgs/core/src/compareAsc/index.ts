@@ -1,3 +1,4 @@
+import type { float64 } from "@rattlescript/core";
 import { toDate } from "../toDate/index.ts";
 import type { DateArg } from "../types.ts";
 
@@ -32,11 +33,13 @@ import type { DateArg } from "../types.ts";
  * //   Mon Jul 10 1989 00:00:00,
  * //   Sun Jul 02 1995 00:00:00
  * // ]
+ *
+ * @ensures dates: implies(dateLeft instanceof Date && dateRight instanceof Date, +dateLeft - +dateRight < 0 ? result === -1 : +dateLeft - +dateRight > 0 ? result === 1 : Object.is(result, +dateLeft - +dateRight))
  */
 export function compareAsc(
   dateLeft: DateArg<Date> & {},
   dateRight: DateArg<Date> & {},
-): number {
+): float64 {
   const diff = +toDate(dateLeft) - +toDate(dateRight);
 
   if (diff < 0) return -1;

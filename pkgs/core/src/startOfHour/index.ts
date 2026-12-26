@@ -29,6 +29,10 @@ export interface StartOfHourOptions<
  * // The start of an hour for 2 September 2014 11:55:00:
  * const result = startOfHour(new Date(2014, 8, 2, 11, 55))
  * //=> Tue Sep 02 2014 11:00:00
+ *
+ * @fresh
+ * @ensures invalid: implies(date instanceof Date && Number.isNaN(+date), Number.isNaN(+result))
+ * @ensures near: implies(date instanceof Date && Math.abs(+date) <= 8.6e15, +result >= +date - 53 * 3600000 && +result <= +date + 52 * 3600000)
  */
 export function startOfHour<
   DateType extends Date,

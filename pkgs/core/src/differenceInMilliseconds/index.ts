@@ -1,3 +1,4 @@
+import type { float64 } from "@rattlescript/core";
 import { toDate } from "../toDate/index.ts";
 import type { DateArg } from "../types.ts";
 
@@ -22,10 +23,13 @@ import type { DateArg } from "../types.ts";
  *   new Date(2014, 6, 2, 12, 30, 20, 600)
  * )
  * //=> 1100
+ *
+ * @ensures dates: implies(laterDate instanceof Date && earlierDate instanceof Date, Object.is(result, +laterDate - +earlierDate))
+ * @ensures numbers: implies(typeof laterDate === 'number' && typeof earlierDate === 'number', Object.is(result, +new Date(laterDate) - +new Date(earlierDate)))
  */
 export function differenceInMilliseconds(
   laterDate: DateArg<Date> & {},
   earlierDate: DateArg<Date> & {},
-): number {
+): float64 {
   return +toDate(laterDate) - +toDate(earlierDate);
 }

@@ -1,3 +1,4 @@
+import type { float64 } from "@rattlescript/core";
 import { millisecondsInMinute } from "../constants/index.ts";
 import { toDate } from "../toDate/index.ts";
 import type { ContextOptions, DateArg } from "../types.ts";
@@ -30,13 +31,17 @@ export interface AddMinutesOptions<
  * // Add 30 minutes to 10 July 2014 12:00:00:
  * const result = addMinutes(new Date(2014, 6, 10, 12, 0), 30)
  * //=> Thu Jul 10 2014 12:30:00
+ *
+ * @fresh
+ * @ensures invalid: implies(date instanceof Date && Number.isNaN(+date), Number.isNaN(+result))
+ * @ensures notANumber: implies(Number.isNaN(amount), Number.isNaN(+result))
  */
 export function addMinutes<
   DateType extends Date,
   ResultDate extends Date = DateType,
 >(
   date: DateArg<DateType>,
-  amount: number,
+  amount: float64,
   options?: AddMinutesOptions<ResultDate> | undefined,
 ): ResultDate {
   const _date = toDate(date, options?.in);

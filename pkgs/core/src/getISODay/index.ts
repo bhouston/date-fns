@@ -1,3 +1,4 @@
+import type { float64 } from "@rattlescript/core";
 import { toDate } from "../toDate/index.ts";
 import type { ContextOptions, DateArg } from "../types.ts";
 
@@ -26,11 +27,15 @@ export interface GetISODayOptions extends ContextOptions<Date> {}
  * // Which day of the ISO week is 26 February 2012?
  * const result = getISODay(new Date(2012, 1, 26))
  * //=> 7
+ *
+ * @ensures invalid: implies(date instanceof Date && Number.isNaN(+date), Number.isNaN(result))
+ * @ensures valid: implies(date instanceof Date && Math.abs(+date) <= 8.6e15, !Number.isNaN(result))
+ * @ensures range: Number.isNaN(result) || (Number.isInteger(result) && result >= 1 && result <= 7)
  */
 export function getISODay(
   date: DateArg<Date> & {},
   options?: GetISODayOptions,
-): number {
+): float64 {
   const day = toDate(date, options?.in).getDay();
   return day === 0 ? 7 : day;
 }

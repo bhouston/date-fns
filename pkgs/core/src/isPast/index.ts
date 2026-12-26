@@ -18,6 +18,8 @@ import type { DateArg } from "../types.ts";
  * // If today is 6 October 2014, is 2 July 2014 in the past?
  * const result = isPast(new Date(2014, 6, 2))
  * //=> true
+ *
+ * @ensures invalid: implies(date instanceof Date && Number.isNaN(+date), !result)
  */
 export function isPast(date: DateArg<Date> & {}): boolean {
   return +toDate(date) < Date.now();

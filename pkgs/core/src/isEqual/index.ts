@@ -21,6 +21,9 @@ import type { DateArg } from "../types.ts";
  *   new Date(2014, 6, 2, 6, 30, 45, 500)
  * )
  * //=> false
+ *
+ * @ensures dates: implies(leftDate instanceof Date && rightDate instanceof Date, result === (+leftDate === +rightDate))
+ * @ensures numbers: implies(typeof leftDate === 'number' && typeof rightDate === 'number', result === (+new Date(leftDate) === +new Date(rightDate)))
  */
 export function isEqual(
   leftDate: DateArg<Date> & {},
