@@ -7,3 +7,6 @@ allowBuilds:
   "@swc/core": true
   esbuild: true
   protobufjs: true
+
+minimumReleaseAgeExclude:
+  - "@rattlescript/core@0.0.13"
