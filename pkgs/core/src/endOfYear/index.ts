@@ -29,6 +29,9 @@ export interface EndOfYearOptions<
  * // The end of a year for 2 September 2014 11:55:00:
  * const result = endOfYear(new Date(2014, 8, 2, 11, 55, 0))
  * //=> Wed Dec 31 2014 23:59:59.999
+ *
+ * @fresh
+ * @ensures invalid: implies(date instanceof Date && Number.isNaN(+date), Number.isNaN(+result))
  */
 export function endOfYear<
   DateType extends Date,

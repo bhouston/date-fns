@@ -28,6 +28,9 @@ export interface EndOfDecadeOptions<
  * // The end of a decade for 12 May 1984 00:00:00:
  * const result = endOfDecade(new Date(1984, 4, 12, 00, 00, 00))
  * //=> Dec 31 1989 23:59:59.999
+ *
+ * @fresh
+ * @ensures invalid: implies(date instanceof Date && Number.isNaN(+date), Number.isNaN(+result))
  */
 export function endOfDecade<
   DateType extends Date,

@@ -23,6 +23,8 @@ export interface IsWeekendOptions extends ContextOptions<Date> {}
  * // Does 5 October 2014 fall on a weekend?
  * const result = isWeekend(new Date(2014, 9, 5))
  * //=> true
+ *
+ * @ensures invalid: implies(date instanceof Date && Number.isNaN(+date), !result)
  */
 export function isWeekend(
   date: DateArg<Date> & {},

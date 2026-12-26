@@ -1,3 +1,4 @@
+import type { int, uint8 } from "@rattlescript/core";
 import type { LocaleDayPeriod } from "../../locale/types.ts";
 import {
   millisecondsInHour,
@@ -110,7 +111,12 @@ export function parseNDigitsSigned(
   }
 }
 
-export function dayPeriodEnumToHours(dayPeriod: LocaleDayPeriod): number {
+/**
+ * @ensures inDay: Number.isInteger(result) && 0 <= result && result < 24
+ * @ensures half: implies(dayPeriod === 'am', result === 0) && implies(dayPeriod === 'pm' || dayPeriod === 'noon', result === 12)
+ * @ensures order: implies(dayPeriod === 'morning', 0 < result && result < 12) && implies(dayPeriod === 'evening', result > 12)
+ */
+export function dayPeriodEnumToHours(dayPeriod: LocaleDayPeriod): uint8 {
   switch (dayPeriod) {
     case "morning":
       return 4;
@@ -152,6 +158,9 @@ export function normalizeTwoDigitYear(
   return isCommonEra ? result : 1 - result;
 }
 
-export function isLeapYearIndex(year: number): boolean {
+/**
+ * @ensures leap: result === (year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0))
+ */
+export function isLeapYearIndex(year: int): boolean {
   return year % 400 === 0 || (year % 4 === 0 && year % 100 !== 0);
 }

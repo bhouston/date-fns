@@ -29,6 +29,8 @@ import type { DateArg } from "../types.ts";
  *   new Date(2014, 8, 5, 6, 30)
  * )
  * //=> false
+ *
+ * @ensures invalid: implies(laterDate instanceof Date && earlierDate instanceof Date && (Number.isNaN(+laterDate) || Number.isNaN(+earlierDate)), !result)
  */
 export function isSameMinute(
   laterDate: DateArg<Date> & {},

@@ -1,3 +1,4 @@
+import type { float64 } from "@rattlescript/core";
 import { quartersInYear } from "../constants/index.ts";
 
 /**
@@ -16,7 +17,12 @@ import { quartersInYear } from "../constants/index.ts";
  * // Convert 2 years to quarters
  * const result = yearsToQuarters(2)
  * //=> 8
+ *
+ * @ensures nan: Number.isNaN(result) === Number.isNaN(years)
+ * @ensures whole: !Number.isFinite(result) || Number.isInteger(result)
+ * @ensures sign: implies(years >= 0, result >= 0) && implies(years <= 0, result <= 0)
+ * @ensures exact: implies(Number.isInteger(years) && Math.abs(years) <= 2251799813685247, result === years * 4)
  */
-export function yearsToQuarters(years: number): number {
+export function yearsToQuarters(years: float64): float64 {
   return Math.trunc(years * quartersInYear);
 }

@@ -22,6 +22,8 @@ export interface IsLastDayOfMonthOptions extends ContextOptions<Date> {}
  * // Is 28 February 2014 the last day of a month?
  * const result = isLastDayOfMonth(new Date(2014, 1, 28))
  * //=> true
+ *
+ * @ensures invalid: implies(date instanceof Date && Number.isNaN(+date), !result)
  */
 export function isLastDayOfMonth(
   date: DateArg<Date> & {},

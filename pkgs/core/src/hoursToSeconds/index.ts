@@ -1,3 +1,4 @@
+import type { float64 } from "@rattlescript/core";
 import { secondsInHour } from "../constants/index.ts";
 
 /**
@@ -16,7 +17,12 @@ import { secondsInHour } from "../constants/index.ts";
  * // Convert 2 hours to seconds:
  * const result = hoursToSeconds(2)
  * //=> 7200
+ *
+ * @ensures nan: Number.isNaN(result) === Number.isNaN(hours)
+ * @ensures whole: !Number.isFinite(result) || Number.isInteger(result)
+ * @ensures sign: implies(hours >= 0, result >= 0) && implies(hours <= 0, result <= 0)
+ * @ensures exact: implies(Number.isInteger(hours) && Math.abs(hours) <= 2501999792983, result === hours * 3600)
  */
-export function hoursToSeconds(hours: number): number {
+export function hoursToSeconds(hours: float64): float64 {
   return Math.trunc(hours * secondsInHour);
 }

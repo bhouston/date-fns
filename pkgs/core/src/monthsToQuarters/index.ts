@@ -1,3 +1,4 @@
+import type { int } from "@rattlescript/core";
 import { monthsInQuarter } from "../constants/index.ts";
 
 /**
@@ -21,8 +22,11 @@ import { monthsInQuarter } from "../constants/index.ts";
  * // It uses floor rounding:
  * const result = monthsToQuarters(7)
  * //=> 2
+ *
+ * @ensures wholePart: Math.abs(result) * 3 <= Math.abs(months) && Math.abs(months) - Math.abs(result) * 3 < 3
+ * @ensures sign: implies(months >= 0, result >= 0) && implies(months <= 0, result <= 0)
  */
-export function monthsToQuarters(months: number): number {
+export function monthsToQuarters(months: int): int {
   const quarters = months / monthsInQuarter;
   return Math.trunc(quarters);
 }

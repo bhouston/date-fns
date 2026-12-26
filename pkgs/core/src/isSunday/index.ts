@@ -23,6 +23,8 @@ export interface IsSundayOptions extends ContextOptions<Date> {}
  * // Is 21 September 2014 Sunday?
  * const result = isSunday(new Date(2014, 8, 21))
  * //=> true
+ *
+ * @ensures invalid: implies(date instanceof Date && Number.isNaN(+date), !result)
  */
 export function isSunday(
   date: DateArg<Date> & {},

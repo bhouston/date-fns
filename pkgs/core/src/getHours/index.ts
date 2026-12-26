@@ -1,3 +1,4 @@
+import type { float64 } from "@rattlescript/core";
 import { toDate } from "../toDate/index.ts";
 import type { ContextOptions, DateArg } from "../types.ts";
 
@@ -23,10 +24,14 @@ export interface GetHoursOptions extends ContextOptions<Date> {}
  * // Get the hours of 29 February 2012 11:45:00:
  * const result = getHours(new Date(2012, 1, 29, 11, 45))
  * //=> 11
+ *
+ * @ensures invalid: implies(date instanceof Date && Number.isNaN(+date), Number.isNaN(result))
+ * @ensures valid: implies(date instanceof Date && Math.abs(+date) <= 8.6e15, !Number.isNaN(result))
+ * @ensures range: Number.isNaN(result) || (Number.isInteger(result) && result >= 0 && result <= 23)
  */
 export function getHours(
   date: DateArg<Date> & {},
   options?: GetHoursOptions | undefined,
-): number {
+): float64 {
   return toDate(date, options?.in).getHours();
 }

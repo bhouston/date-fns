@@ -1,3 +1,4 @@
+import type { int } from "@rattlescript/core";
 import { toDate } from "../toDate/index.ts";
 import type { ContextOptions, DateArg } from "../types.ts";
 
@@ -29,13 +30,18 @@ export interface SetDayOfYearOptions<
  * // Set the 2nd day of the year to 2 July 2014:
  * const result = setDayOfYear(new Date(2014, 6, 2), 2)
  * //=> Thu Jan 02 2014 00:00:00
+ *
+ * @fresh
+ * @ensures invalid: implies(date instanceof Date && Number.isNaN(+date), Number.isNaN(+result))
+ * @ensures from: implies(date instanceof Date && Math.abs(+date) <= 8.6e15 && dayOfYear >= 1 && dayOfYear <= 366, +result >= +date - 8940 * 3600000)
+ * @ensures to: implies(date instanceof Date && Math.abs(+date) <= 8.6e15 && dayOfYear >= 1 && dayOfYear <= 366, +result <= +date + 9660 * 3600000)
  */
 export function setDayOfYear<
   DateType extends Date,
   ResultDate extends Date = DateType,
 >(
   date: DateArg<DateType>,
-  dayOfYear: number,
+  dayOfYear: int,
   options?: SetDayOfYearOptions<ResultDate> | undefined,
 ): ResultDate {
   const date_ = toDate(date, options?.in);

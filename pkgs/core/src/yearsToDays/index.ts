@@ -1,3 +1,4 @@
+import type { float64 } from "@rattlescript/core";
 import { daysInYear } from "../constants/index.ts";
 
 /**
@@ -16,7 +17,11 @@ import { daysInYear } from "../constants/index.ts";
  * // Convert 2 years into days
  * const result = yearsToDays(2)
  * //=> 730
+ *
+ * @ensures nan: Number.isNaN(result) === Number.isNaN(years)
+ * @ensures whole: !Number.isFinite(result) || Number.isInteger(result)
+ * @ensures sign: implies(years >= 0, result >= 0) && implies(years <= 0, result <= 0)
  */
-export function yearsToDays(years: number): number {
+export function yearsToDays(years: float64): float64 {
   return Math.trunc(years * daysInYear);
 }

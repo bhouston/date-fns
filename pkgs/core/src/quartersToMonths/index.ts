@@ -1,3 +1,4 @@
+import type { float64 } from "@rattlescript/core";
 import { monthsInQuarter } from "../constants/index.ts";
 
 /**
@@ -16,7 +17,12 @@ import { monthsInQuarter } from "../constants/index.ts";
  * // Convert 2 quarters to months
  * const result = quartersToMonths(2)
  * //=> 6
+ *
+ * @ensures nan: Number.isNaN(result) === Number.isNaN(quarters)
+ * @ensures whole: !Number.isFinite(result) || Number.isInteger(result)
+ * @ensures sign: implies(quarters >= 0, result >= 0) && implies(quarters <= 0, result <= 0)
+ * @ensures exact: implies(Number.isInteger(quarters) && Math.abs(quarters) <= 3002399751580330, result === quarters * 3)
  */
-export function quartersToMonths(quarters: number): number {
+export function quartersToMonths(quarters: float64): float64 {
   return Math.trunc(quarters * monthsInQuarter);
 }

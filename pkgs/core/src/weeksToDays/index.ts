@@ -1,3 +1,4 @@
+import type { float64 } from "@rattlescript/core";
 import { daysInWeek } from "../constants/index.ts";
 
 /**
@@ -16,7 +17,12 @@ import { daysInWeek } from "../constants/index.ts";
  * // Convert 2 weeks into days
  * const result = weeksToDays(2)
  * //=> 14
+ *
+ * @ensures nan: Number.isNaN(result) === Number.isNaN(weeks)
+ * @ensures whole: !Number.isFinite(result) || Number.isInteger(result)
+ * @ensures sign: implies(weeks >= 0, result >= 0) && implies(weeks <= 0, result <= 0)
+ * @ensures exact: implies(Number.isInteger(weeks) && Math.abs(weeks) <= 1286742750677284, result === weeks * 7)
  */
-export function weeksToDays(weeks: number): number {
+export function weeksToDays(weeks: float64): float64 {
   return Math.trunc(weeks * daysInWeek);
 }

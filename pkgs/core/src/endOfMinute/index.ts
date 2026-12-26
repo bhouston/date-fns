@@ -29,6 +29,10 @@ export interface EndOfMinuteOptions<
  * // The end of a minute for 1 December 2014 22:15:45.400:
  * const result = endOfMinute(new Date(2014, 11, 1, 22, 15, 45, 400))
  * //=> Mon Dec 01 2014 22:15:59.999
+ *
+ * @fresh
+ * @ensures invalid: implies(date instanceof Date && Number.isNaN(+date), Number.isNaN(+result))
+ * @ensures near: implies(date instanceof Date && Math.abs(+date) <= 8.6e15, +result >= +date - 52 * 3600000 && +result <= +date + 53 * 3600000)
  */
 export function endOfMinute<
   DateType extends Date,

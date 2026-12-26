@@ -1,3 +1,4 @@
+import type { int } from "@rattlescript/core";
 import { toDate } from "../toDate/index.ts";
 import type { ContextOptions, DateArg } from "../types.ts";
 
@@ -29,13 +30,18 @@ export interface SetHoursOptions<
  * // Set 4 hours to 1 September 2014 11:30:00:
  * const result = setHours(new Date(2014, 8, 1, 11, 30), 4)
  * //=> Mon Sep 01 2014 04:30:00
+ *
+ * @fresh
+ * @ensures invalid: implies(date instanceof Date && Number.isNaN(+date), Number.isNaN(+result))
+ * @ensures from: implies(date instanceof Date && Math.abs(+date) <= 8.6e15 && hours >= 0 && hours <= 23, +result >= +date - 75 * 3600000)
+ * @ensures to: implies(date instanceof Date && Math.abs(+date) <= 8.6e15 && hours >= 0 && hours <= 23, +result <= +date + 75 * 3600000)
  */
 export function setHours<
   DateType extends Date,
   ResultDate extends Date = DateType,
 >(
   date: DateArg<DateType>,
-  hours: number,
+  hours: int,
   options?: SetHoursOptions<ResultDate> | undefined,
 ): ResultDate {
   const _date = toDate(date, options?.in);

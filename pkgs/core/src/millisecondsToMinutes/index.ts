@@ -1,3 +1,4 @@
+import type { int } from "@rattlescript/core";
 import { millisecondsInMinute } from "../constants/index.ts";
 
 /**
@@ -21,8 +22,11 @@ import { millisecondsInMinute } from "../constants/index.ts";
  * // It uses floor rounding:
  * const result = millisecondsToMinutes(119999)
  * //=> 1
+ *
+ * @ensures wholePart: Math.abs(result) * 60000 <= Math.abs(milliseconds) && Math.abs(milliseconds) - Math.abs(result) * 60000 < 60000
+ * @ensures sign: implies(milliseconds >= 0, result >= 0) && implies(milliseconds <= 0, result <= 0)
  */
-export function millisecondsToMinutes(milliseconds: number): number {
+export function millisecondsToMinutes(milliseconds: int): int {
   const minutes = milliseconds / millisecondsInMinute;
   return Math.trunc(minutes);
 }

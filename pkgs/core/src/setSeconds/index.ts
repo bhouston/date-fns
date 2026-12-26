@@ -1,3 +1,4 @@
+import type { int } from "@rattlescript/core";
 import { toDate } from "../toDate/index.ts";
 import type { ContextOptions, DateArg } from "../types.ts";
 
@@ -29,13 +30,18 @@ export interface SetSecondsOptions<
  * // Set 45 seconds to 1 September 2014 11:30:40:
  * const result = setSeconds(new Date(2014, 8, 1, 11, 30, 40), 45)
  * //=> Mon Sep 01 2014 11:30:45
+ *
+ * @fresh
+ * @ensures invalid: implies(date instanceof Date && Number.isNaN(+date), Number.isNaN(+result))
+ * @ensures from: implies(date instanceof Date && Math.abs(+date) <= 8.6e15 && seconds >= 0 && seconds <= 59, +result >= +date - 53 * 3600000)
+ * @ensures to: implies(date instanceof Date && Math.abs(+date) <= 8.6e15 && seconds >= 0 && seconds <= 59, +result <= +date + 53 * 3600000)
  */
 export function setSeconds<
   DateType extends Date,
   ResultDate extends Date = DateType,
 >(
   date: DateArg<DateType>,
-  seconds: number,
+  seconds: int,
   options?: SetSecondsOptions<ResultDate>,
 ): ResultDate {
   const _date = toDate(date, options?.in);

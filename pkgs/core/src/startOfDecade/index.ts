@@ -28,6 +28,9 @@ export interface StartOfDecadeOptions<
  * // The start of a decade for 21 October 2015 00:00:00:
  * const result = startOfDecade(new Date(2015, 9, 21, 00, 00, 00))
  * //=> Jan 01 2010 00:00:00
+ *
+ * @fresh
+ * @ensures invalid: implies(date instanceof Date && Number.isNaN(+date), Number.isNaN(+result))
  */
 export function startOfDecade<
   DateType extends Date,

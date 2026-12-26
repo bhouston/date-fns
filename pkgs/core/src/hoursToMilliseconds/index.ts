@@ -1,3 +1,4 @@
+import type { float64 } from "@rattlescript/core";
 import { millisecondsInHour } from "../constants/index.ts";
 
 /**
@@ -16,7 +17,11 @@ import { millisecondsInHour } from "../constants/index.ts";
  * // Convert 2 hours to milliseconds:
  * const result = hoursToMilliseconds(2)
  * //=> 7200000
+ *
+ * @ensures nan: Number.isNaN(result) === Number.isNaN(hours)
+ * @ensures whole: !Number.isFinite(result) || Number.isInteger(result)
+ * @ensures sign: implies(hours >= 0, result >= 0) && implies(hours <= 0, result <= 0)
  */
-export function hoursToMilliseconds(hours: number): number {
+export function hoursToMilliseconds(hours: float64): float64 {
   return Math.trunc(hours * millisecondsInHour);
 }

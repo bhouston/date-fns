@@ -29,6 +29,10 @@ export interface EndOfDayOptions<
  * // The end of a day for 2 September 2014 11:55:00:
  * const result = endOfDay(new Date(2014, 8, 2, 11, 55, 0))
  * //=> Tue Sep 02 2014 23:59:59.999
+ *
+ * @fresh
+ * @ensures invalid: implies(date instanceof Date && Number.isNaN(+date), Number.isNaN(+result))
+ * @ensures near: implies(date instanceof Date && Math.abs(+date) <= 8.6e15, +result >= +date - 52 * 3600000 && +result <= +date + 76 * 3600000)
  */
 export function endOfDay<
   DateType extends Date,

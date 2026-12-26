@@ -1,3 +1,4 @@
+import type { int } from "@rattlescript/core";
 import { minutesInHour } from "../constants/index.ts";
 
 /**
@@ -21,8 +22,11 @@ import { minutesInHour } from "../constants/index.ts";
  * // It uses floor rounding:
  * const result = minutesToHours(179)
  * //=> 2
+ *
+ * @ensures wholePart: Math.abs(result) * 60 <= Math.abs(minutes) && Math.abs(minutes) - Math.abs(result) * 60 < 60
+ * @ensures sign: implies(minutes >= 0, result >= 0) && implies(minutes <= 0, result <= 0)
  */
-export function minutesToHours(minutes: number): number {
+export function minutesToHours(minutes: int): int {
   const hours = minutes / minutesInHour;
   return Math.trunc(hours);
 }

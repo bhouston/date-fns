@@ -23,6 +23,8 @@ export interface IsFirstDayOfMonthOptions extends ContextOptions<Date> {}
  * // Is 1 September 2014 the first day of a month?
  * const result = isFirstDayOfMonth(new Date(2014, 8, 1))
  * //=> true
+ *
+ * @ensures invalid: implies(date instanceof Date && Number.isNaN(+date), !result)
  */
 export function isFirstDayOfMonth(
   date: DateArg<Date> & {},

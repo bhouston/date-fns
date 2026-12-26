@@ -1,3 +1,4 @@
+import type { int } from "@rattlescript/core";
 import { toDate } from "../toDate/index.ts";
 import type { ContextOptions, DateArg } from "../types.ts";
 
@@ -29,13 +30,18 @@ export interface SetMinutesOptions<
  * // Set 45 minutes to 1 September 2014 11:30:40:
  * const result = setMinutes(new Date(2014, 8, 1, 11, 30, 40), 45)
  * //=> Mon Sep 01 2014 11:45:40
+ *
+ * @fresh
+ * @ensures invalid: implies(date instanceof Date && Number.isNaN(+date), Number.isNaN(+result))
+ * @ensures from: implies(date instanceof Date && Math.abs(+date) <= 8.6e15 && minutes >= 0 && minutes <= 59, +result >= +date - 53 * 3600000)
+ * @ensures to: implies(date instanceof Date && Math.abs(+date) <= 8.6e15 && minutes >= 0 && minutes <= 59, +result <= +date + 53 * 3600000)
  */
 export function setMinutes<
   DateType extends Date,
   ResultDate extends Date = DateType,
 >(
   date: DateArg<DateType>,
-  minutes: number,
+  minutes: int,
   options?: SetMinutesOptions<ResultDate> | undefined,
 ): ResultDate {
   const date_ = toDate(date, options?.in);

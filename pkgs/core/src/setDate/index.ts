@@ -1,3 +1,4 @@
+import type { int } from "@rattlescript/core";
 import { toDate } from "../toDate/index.ts";
 import type { ContextOptions, DateArg } from "../types.ts";
 
@@ -29,13 +30,18 @@ export interface SetDateOptions<
  * // Set the 30th day of the month to 1 September 2014:
  * const result = setDate(new Date(2014, 8, 1), 30)
  * //=> Tue Sep 30 2014 00:00:00
+ *
+ * @fresh
+ * @ensures invalid: implies(date instanceof Date && Number.isNaN(+date), Number.isNaN(+result))
+ * @ensures from: implies(date instanceof Date && Math.abs(+date) <= 8.6e15 && dayOfMonth >= 1 && dayOfMonth <= 31, +result >= +date - 772 * 3600000)
+ * @ensures to: implies(date instanceof Date && Math.abs(+date) <= 8.6e15 && dayOfMonth >= 1 && dayOfMonth <= 31, +result <= +date + 772 * 3600000)
  */
 export function setDate<
   DateType extends Date,
   ResultDate extends Date = DateType,
 >(
   date: DateArg<DateType>,
-  dayOfMonth: number,
+  dayOfMonth: int,
   options?: SetDateOptions<ResultDate> | undefined,
 ): ResultDate {
   const _date = toDate(date, options?.in);
