@@ -1,3 +1,4 @@
+import type { float64 } from "@rattlescript/core";
 import { constructFrom } from "../constructFrom/index.ts";
 import { toDate } from "../toDate/index.ts";
 import type { ContextOptions, DateArg } from "../types.ts";
@@ -49,13 +50,18 @@ export interface AddDaysOptions<
  * // Add 10 days to 1 September 2014:
  * Temporal.PlainDate.from("2014-09-01").add({ days: 10 }).toString();
  * //=> "2014-09-11"
+ *
+ * @fresh
+ * @ensures invalid: implies(date instanceof Date && Number.isNaN(+date), Number.isNaN(+result))
+ * @ensures notANumber: implies(Number.isNaN(amount), Number.isNaN(+result))
+ * @ensures zero: implies(date instanceof Date && amount === 0, Object.is(+result, +date))
  */
 export function addDays<
   DateType extends Date,
   ResultDate extends Date = DateType,
 >(
   date: DateArg<DateType>,
-  amount: number,
+  amount: float64,
   options?: AddDaysOptions<ResultDate> | undefined,
 ): ResultDate {
   const _date = toDate(date, options?.in);

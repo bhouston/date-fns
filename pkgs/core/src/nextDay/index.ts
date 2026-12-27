@@ -32,6 +32,9 @@ export interface NextDayOptions<
  * // When is the next Tuesday after Mar, 21, 2020?
  * const result = nextDay(new Date(2020, 2, 21), 2)
  * //=> Tue Mar 24 2020 00:00:00
+ *
+ * @fresh
+ * @ensures invalid: implies(date instanceof Date && Number.isNaN(+date), Number.isNaN(+result))
  */
 export function nextDay<
   DateType extends Date,

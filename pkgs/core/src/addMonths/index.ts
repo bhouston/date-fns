@@ -1,3 +1,4 @@
+import type { float64 } from "@rattlescript/core";
 import { constructFrom } from "../constructFrom/index.ts";
 import { toDate } from "../toDate/index.ts";
 import type { ContextOptions, DateArg } from "../types.ts";
@@ -34,13 +35,18 @@ export interface AddMonthsOptions<
  * // Add one month to 30 January 2023:
  * const result = addMonths(new Date(2023, 0, 30), 1)
  * //=> Tue Feb 28 2023 00:00:00
+ *
+ * @fresh
+ * @ensures invalid: implies(date instanceof Date && Number.isNaN(+date), Number.isNaN(+result))
+ * @ensures notANumber: implies(Number.isNaN(amount), Number.isNaN(+result))
+ * @ensures zero: implies(date instanceof Date && amount === 0, Object.is(+result, +date))
  */
 export function addMonths<
   DateType extends Date,
   ResultDate extends Date = DateType,
 >(
   date: DateArg<DateType>,
-  amount: number,
+  amount: float64,
   options?: AddMonthsOptions<ResultDate> | undefined,
 ): ResultDate {
   const _date = toDate(date, options?.in);

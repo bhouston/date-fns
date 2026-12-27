@@ -35,6 +35,9 @@ export interface PreviousDayOptions<
  * // When is the previous Tuesday before Mar, 21, 2020?
  * const result = previousDay(new Date(2020, 2, 21), 2)
  * //=> Tue Mar 17 2020 00:00:00
+ *
+ * @fresh
+ * @ensures invalid: implies(date instanceof Date && Number.isNaN(+date), Number.isNaN(+result))
  */
 export function previousDay<
   DateType extends Date,

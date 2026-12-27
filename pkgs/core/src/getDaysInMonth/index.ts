@@ -1,3 +1,4 @@
+import type { float64 } from "@rattlescript/core";
 import { constructFrom } from "../constructFrom/index.ts";
 import { toDate } from "../toDate/index.ts";
 import type { ContextOptions, DateArg } from "../types.ts";
@@ -24,11 +25,14 @@ export interface GetDaysInMonthOptions extends ContextOptions<Date> {}
  * // How many days are in February 2000?
  * const result = getDaysInMonth(new Date(2000, 1))
  * //=> 29
+ *
+ * @ensures invalid: implies(date instanceof Date && Number.isNaN(+date), Number.isNaN(result))
+ * @ensures range: Number.isNaN(result) || (Number.isInteger(result) && result >= 1 && result <= 31)
  */
 export function getDaysInMonth(
   date: DateArg<Date> & {},
   options?: GetDaysInMonthOptions | undefined,
-): number {
+): float64 {
   const _date = toDate(date, options?.in);
   const year = _date.getFullYear();
   const monthIndex = _date.getMonth();

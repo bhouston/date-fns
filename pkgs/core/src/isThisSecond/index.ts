@@ -20,6 +20,8 @@ import type { DateArg } from "../types.ts";
  * // is 25 September 2014 18:30:15.000 in this second?
  * const result = isThisSecond(new Date(2014, 8, 25, 18, 30, 15))
  * //=> true
+ *
+ * @ensures invalid: implies(date instanceof Date && Number.isNaN(+date), !result)
  */
 export function isThisSecond(date: DateArg<Date> & {}): boolean {
   return isSameSecond(date, constructNow(date));

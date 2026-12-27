@@ -28,6 +28,9 @@ export interface NextSundayOptions<
  * // When is the next Sunday after March 22, 2020?
  * const result = nextSunday(new Date(2020, 2, 22))
  * //=> Sun Mar 29 2020 00:00:00
+ *
+ * @fresh
+ * @ensures invalid: implies(date instanceof Date && Number.isNaN(+date), Number.isNaN(+result))
  */
 export function nextSunday<
   DateType extends Date,

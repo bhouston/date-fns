@@ -1,3 +1,4 @@
+import type { float64 } from "@rattlescript/core";
 import { constructFrom } from "../constructFrom/index.ts";
 import { toDate } from "../toDate/index.ts";
 import type { ContextOptions, DateArg } from "../types.ts";
@@ -29,13 +30,17 @@ export interface AddMillisecondsOptions<
  * // Add 750 milliseconds to 10 July 2014 12:45:30.000:
  * const result = addMilliseconds(new Date(2014, 6, 10, 12, 45, 30, 0), 750)
  * //=> Thu Jul 10 2014 12:45:30.750
+ *
+ * @fresh
+ * @ensures date: implies(date instanceof Date, Object.is(+result, +new Date(+date + amount)))
+ * @ensures number: implies(typeof date === 'number', Object.is(+result, +new Date(+new Date(date) + amount)))
  */
 export function addMilliseconds<
   DateType extends Date,
   ResultDate extends Date = DateType,
 >(
   date: DateArg<DateType>,
-  amount: number,
+  amount: float64,
   options?: AddMillisecondsOptions<ResultDate> | undefined,
 ): ResultDate {
   return constructFrom(options?.in || date, +toDate(date) + amount);

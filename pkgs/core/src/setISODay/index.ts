@@ -1,3 +1,4 @@
+import type { float64 } from "@rattlescript/core";
 import { addDays } from "../addDays/index.ts";
 import { getISODay } from "../getISODay/index.ts";
 import { toDate } from "../toDate/index.ts";
@@ -33,13 +34,17 @@ export interface SetISODayOptions<
  * // Set Sunday to 1 September 2014:
  * const result = setISODay(new Date(2014, 8, 1), 7)
  * //=> Sun Sep 07 2014 00:00:00
+ *
+ * @fresh
+ * @ensures invalid: implies(date instanceof Date && Number.isNaN(+date), Number.isNaN(+result))
+ * @ensures notANumber: implies(Number.isNaN(day), Number.isNaN(+result))
  */
 export function setISODay<
   DateType extends Date,
   ResultDate extends Date = DateType,
 >(
   date: DateArg<DateType>,
-  day: number,
+  day: float64,
   options?: SetISODayOptions<ResultDate> | undefined,
 ): ResultDate {
   const date_ = toDate(date, options?.in);

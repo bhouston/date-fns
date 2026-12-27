@@ -1,3 +1,4 @@
+import type { float64 } from "@rattlescript/core";
 import { addDays } from "../addDays/index.ts";
 import type { ContextOptions, DateArg } from "../types.ts";
 
@@ -29,13 +30,18 @@ export interface AddWeeksOptions<
  * // Add 4 weeks to 1 September 2014:
  * const result = addWeeks(new Date(2014, 8, 1), 4)
  * //=> Mon Sep 29 2014 00:00:00
+ *
+ * @fresh
+ * @ensures invalid: implies(date instanceof Date && Number.isNaN(+date), Number.isNaN(+result))
+ * @ensures notANumber: implies(Number.isNaN(amount), Number.isNaN(+result))
+ * @ensures zero: implies(date instanceof Date && amount === 0, Object.is(+result, +date))
  */
 export function addWeeks<
   DateType extends Date,
   ResultDate extends Date = DateType,
 >(
   date: DateArg<DateType>,
-  amount: number,
+  amount: float64,
   options?: AddWeeksOptions<ResultDate> | undefined,
 ): ResultDate {
   return addDays(date, amount * 7, options);

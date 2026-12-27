@@ -28,6 +28,9 @@ export interface NextMondayOptions<
  * // When is the next Monday after Mar, 22, 2020?
  * const result = nextMonday(new Date(2020, 2, 22))
  * //=> Mon Mar 23 2020 00:00:00
+ *
+ * @fresh
+ * @ensures invalid: implies(date instanceof Date && Number.isNaN(+date), Number.isNaN(+result))
  */
 export function nextMonday<
   DateType extends Date,

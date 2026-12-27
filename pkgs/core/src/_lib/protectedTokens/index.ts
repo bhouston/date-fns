@@ -3,10 +3,24 @@ const weekYearTokenRE = /^Y+$/;
 
 const throwTokens = ["D", "DD", "YY", "YYYY"];
 
+/**
+ * @ensures some: implies(token === 'D' || token === 'DD' || token === 'DDD' || token === 'DDDD', result)
+ * @ensures none: implies(token === '' || token === 'd' || token === 'dd' || token === 'ddd' || token === 'dddd', !result)
+ * @ensures first: implies(result, token.startsWith('D'))
+ * @ensures last: implies(result, token.endsWith('D'))
+ * @ensures other: implies(result, !token.includes('Y'))
+ */
 export function isProtectedDayOfYearToken(token: string) {
   return dayOfYearTokenRE.test(token);
 }
 
+/**
+ * @ensures some: implies(token === 'Y' || token === 'YY' || token === 'YYY' || token === 'YYYY', result)
+ * @ensures none: implies(token === '' || token === 'y' || token === 'yy' || token === 'yyy' || token === 'yyyy', !result)
+ * @ensures first: implies(result, token.startsWith('Y'))
+ * @ensures last: implies(result, token.endsWith('Y'))
+ * @ensures other: implies(result, !token.includes('D'))
+ */
 export function isProtectedWeekYearToken(token: string) {
   return weekYearTokenRE.test(token);
 }

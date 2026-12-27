@@ -28,6 +28,9 @@ export interface PreviousFridayOptions<
  * // When is the previous Friday before Jun, 19, 2021?
  * const result = previousFriday(new Date(2021, 5, 19))
  * //=> Fri June 18 2021 00:00:00
+ *
+ * @fresh
+ * @ensures invalid: implies(date instanceof Date && Number.isNaN(+date), Number.isNaN(+result))
  */
 export function previousFriday<
   DateType extends Date,

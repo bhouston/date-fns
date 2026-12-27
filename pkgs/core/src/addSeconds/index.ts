@@ -1,3 +1,4 @@
+import type { float64 } from "@rattlescript/core";
 import { addMilliseconds } from "../addMilliseconds/index.ts";
 import type { ContextOptions, DateArg } from "../types.ts";
 
@@ -29,13 +30,17 @@ export interface AddSecondsOptions<
  * // Add 30 seconds to 10 July 2014 12:45:00:
  * const result = addSeconds(new Date(2014, 6, 10, 12, 45, 0), 30)
  * //=> Thu Jul 10 2014 12:45:30
+ *
+ * @fresh
+ * @ensures date: implies(date instanceof Date, Object.is(+result, +new Date(+date + amount * 1000)))
+ * @ensures number: implies(typeof date === 'number', Object.is(+result, +new Date(+new Date(date) + amount * 1000)))
  */
 export function addSeconds<
   DateType extends Date,
   ResultDate extends Date = DateType,
 >(
   date: DateArg<DateType>,
-  amount: number,
+  amount: float64,
   options?: AddSecondsOptions<ResultDate> | undefined,
 ): ResultDate {
   return addMilliseconds(date, amount * 1000, options);

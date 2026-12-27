@@ -28,6 +28,9 @@ import type { ContextFn, DateArg } from "../types.ts";
  *   // differently in different timezones and return false for the same date.
  *   return isSameDay(date, constructNow(date));
  * }
+ *
+ * @fresh
+ * @ensures valid: Number.isInteger(+result)
  */
 export function constructNow<
   DateType extends Date,

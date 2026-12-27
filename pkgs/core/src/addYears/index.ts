@@ -1,3 +1,4 @@
+import type { float64 } from "@rattlescript/core";
 import { addMonths } from "../addMonths/index.ts";
 import type { ContextOptions, DateArg } from "../types.ts";
 
@@ -29,13 +30,18 @@ export interface AddYearsOptions<
  * // Add 5 years to 1 September 2014:
  * const result = addYears(new Date(2014, 8, 1), 5)
  * //=> Sun Sep 01 2019 00:00:00
+ *
+ * @fresh
+ * @ensures invalid: implies(date instanceof Date && Number.isNaN(+date), Number.isNaN(+result))
+ * @ensures notANumber: implies(Number.isNaN(amount), Number.isNaN(+result))
+ * @ensures zero: implies(date instanceof Date && amount === 0, Object.is(+result, +date))
  */
 export function addYears<
   DateType extends Date,
   ResultDate extends Date = DateType,
 >(
   date: DateArg<DateType>,
-  amount: number,
+  amount: float64,
   options?: AddYearsOptions<ResultDate> | undefined,
 ): ResultDate {
   return addMonths(date, amount * 12, options);

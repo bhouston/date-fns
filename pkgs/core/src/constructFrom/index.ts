@@ -40,6 +40,11 @@ import type {
  *     date.getTime() // Use the date value to create a new date
  *   );
  * }
+ *
+ * @trusted
+ * @fresh
+ * @ensures date: implies(value instanceof Date, Object.is(+result, +value))
+ * @ensures number: implies(typeof value === 'number', Object.is(+result, +new Date(value)))
  */
 export function constructFrom<
   DateType extends Date | ConstructableDate,

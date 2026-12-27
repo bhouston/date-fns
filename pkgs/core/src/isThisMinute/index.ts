@@ -22,6 +22,9 @@ import type { DateArg } from "../types.ts";
  * //=> true
  */
 
+/**
+ * @ensures invalid: implies(date instanceof Date && Number.isNaN(+date), !result)
+ */
 export function isThisMinute(date: DateArg<Date> & {}): boolean {
   return isSameMinute(date, constructNow(date));
 }

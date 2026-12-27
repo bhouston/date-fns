@@ -1,3 +1,4 @@
+import type { float64 } from "@rattlescript/core";
 import { addHours } from "../addHours/index.ts";
 import type { ContextOptions, DateArg } from "../types.ts";
 
@@ -29,13 +30,17 @@ export interface SubHoursOptions<
  * // Subtract 2 hours from 11 July 2014 01:00:00:
  * const result = subHours(new Date(2014, 6, 11, 1, 0), 2)
  * //=> Thu Jul 10 2014 23:00:00
+ *
+ * @fresh
+ * @ensures date: implies(date instanceof Date, Object.is(+result, +new Date(+date + -amount * 3600000)))
+ * @ensures number: implies(typeof date === 'number', Object.is(+result, +new Date(+new Date(date) + -amount * 3600000)))
  */
 export function subHours<
   DateType extends Date,
   ResultDate extends Date = DateType,
 >(
   date: DateArg<DateType>,
-  amount: number,
+  amount: float64,
   options?: SubHoursOptions<ResultDate> | undefined,
 ): ResultDate {
   return addHours(date, -amount, options);

@@ -1,3 +1,4 @@
+import type { float64 } from "@rattlescript/core";
 import { addMilliseconds } from "../addMilliseconds/index.ts";
 import type { ContextOptions, DateArg } from "../types.ts";
 
@@ -19,13 +20,17 @@ export interface SubMillisecondsOptions<
  * @param options - An object with options
  *
  * @returns The new date with the milliseconds subtracted
+ *
+ * @fresh
+ * @ensures date: implies(date instanceof Date, Object.is(+result, +new Date(+date + -amount)))
+ * @ensures number: implies(typeof date === 'number', Object.is(+result, +new Date(+new Date(date) + -amount)))
  */
 export function subMilliseconds<
   DateType extends Date,
   ResultDate extends Date = DateType,
 >(
   date: DateArg<DateType>,
-  amount: number,
+  amount: float64,
   options?: SubMillisecondsOptions<ResultDate> | undefined,
 ): ResultDate {
   return addMilliseconds(date, -amount, options);
