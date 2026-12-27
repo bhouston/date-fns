@@ -1,4 +1,4 @@
-import { normalizeDates } from "../_lib/normalizeDates/index.ts";
+import { normalizeDate } from "../_lib/normalizeDate/index.ts";
 import { getQuarter } from "../getQuarter/index.ts";
 import type { ContextOptions, DateArg } from "../types.ts";
 
@@ -28,15 +28,25 @@ export interface DifferenceInCalendarQuartersOptions extends ContextOptions<Date
  *   new Date(2013, 11, 31)
  * )
  * //=> 3
+ *
+ * @ensures invalid: implies(laterDate instanceof Date && Number.isNaN(+laterDate), Number.isNaN(result))
+ * @ensures otherInvalid: implies(earlierDate instanceof Date && Number.isNaN(+earlierDate), Number.isNaN(result))
  */
 export function differenceInCalendarQuarters(
   laterDate: DateArg<Date> & {},
   earlierDate: DateArg<Date> & {},
   options?: DifferenceInCalendarQuartersOptions | undefined,
 ): number {
-  const [laterDate_, earlierDate_] = normalizeDates(
+  const laterDate_ = normalizeDate(
     options?.in,
     laterDate,
+    earlierDate,
+    laterDate,
+  );
+  const earlierDate_ = normalizeDate(
+    options?.in,
+    laterDate,
+    earlierDate,
     earlierDate,
   );
 

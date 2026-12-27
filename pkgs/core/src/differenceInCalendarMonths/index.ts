@@ -1,4 +1,4 @@
-import { normalizeDates } from "../_lib/normalizeDates/index.ts";
+import { normalizeDate } from "../_lib/normalizeDate/index.ts";
 import type { ContextOptions, DateArg } from "../types.ts";
 
 /**
@@ -27,15 +27,25 @@ export interface DifferenceInCalendarMonthsOptions extends ContextOptions<Date> 
  *   new Date(2014, 0, 31)
  * )
  * //=> 8
+ *
+ * @ensures invalid: implies(laterDate instanceof Date && Number.isNaN(+laterDate), Number.isNaN(result))
+ * @ensures otherInvalid: implies(earlierDate instanceof Date && Number.isNaN(+earlierDate), Number.isNaN(result))
  */
 export function differenceInCalendarMonths(
   laterDate: DateArg<Date> & {},
   earlierDate: DateArg<Date> & {},
   options?: DifferenceInCalendarMonthsOptions | undefined,
 ): number {
-  const [laterDate_, earlierDate_] = normalizeDates(
+  const laterDate_ = normalizeDate(
     options?.in,
     laterDate,
+    earlierDate,
+    laterDate,
+  );
+  const earlierDate_ = normalizeDate(
+    options?.in,
+    laterDate,
+    earlierDate,
     earlierDate,
   );
 

@@ -26,6 +26,8 @@ export interface IsThisYearOptions extends ContextOptions<Date> {}
  * // If today is 25 September 2014, is 2 July 2014 in this year?
  * const result = isThisYear(new Date(2014, 6, 2))
  * //=> true
+ *
+ * @ensures invalid: implies(date instanceof Date && Number.isNaN(+date), !result)
  */
 export function isThisYear(
   date: DateArg<Date> & {},

@@ -1,4 +1,4 @@
-import { normalizeDates } from "../_lib/normalizeDates/index.ts";
+import { normalizeDate } from "../_lib/normalizeDate/index.ts";
 import type { ContextOptions, DateArg } from "../types.ts";
 
 /**
@@ -29,15 +29,25 @@ export interface IsSameMonthOptions extends ContextOptions<Date> {}
  * // Are 2 September 2014 and 25 September 2015 in the same month?
  * const result = isSameMonth(new Date(2014, 8, 2), new Date(2015, 8, 25))
  * //=> false
+ *
+ * @ensures invalid: implies(laterDate instanceof Date && Number.isNaN(+laterDate), !result)
+ * @ensures otherInvalid: implies(earlierDate instanceof Date && Number.isNaN(+earlierDate), !result)
  */
 export function isSameMonth(
   laterDate: DateArg<Date> & {},
   earlierDate: DateArg<Date> & {},
   options?: IsSameMonthOptions | undefined,
 ): boolean {
-  const [laterDate_, earlierDate_] = normalizeDates(
+  const laterDate_ = normalizeDate(
     options?.in,
     laterDate,
+    earlierDate,
+    laterDate,
+  );
+  const earlierDate_ = normalizeDate(
+    options?.in,
+    laterDate,
+    earlierDate,
     earlierDate,
   );
   return (

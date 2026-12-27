@@ -1,4 +1,4 @@
-import { normalizeDates } from "../_lib/normalizeDates/index.ts";
+import { normalizeDate } from "../_lib/normalizeDate/index.ts";
 import { startOfDay } from "../startOfDay/index.ts";
 import type { ContextOptions, DateArg } from "../types.ts";
 
@@ -35,15 +35,25 @@ export interface IsSameDayOptions extends ContextOptions<Date> {}
  * // Are 4 September, 2014 and 4 September, 2015 in the same day?
  * const result = isSameDay(new Date(2014, 8, 4), new Date(2015, 8, 4))
  * //=> false
+ *
+ * @ensures invalid: implies(laterDate instanceof Date && Number.isNaN(+laterDate), !result)
+ * @ensures otherInvalid: implies(earlierDate instanceof Date && Number.isNaN(+earlierDate), !result)
  */
 export function isSameDay(
   laterDate: DateArg<Date> & {},
   earlierDate: DateArg<Date> & {},
   options?: IsSameDayOptions | undefined,
 ): boolean {
-  const [dateLeft_, dateRight_] = normalizeDates(
+  const dateLeft_ = normalizeDate(
     options?.in,
     laterDate,
+    earlierDate,
+    laterDate,
+  );
+  const dateRight_ = normalizeDate(
+    options?.in,
+    laterDate,
+    earlierDate,
     earlierDate,
   );
   return +startOfDay(dateLeft_) === +startOfDay(dateRight_);

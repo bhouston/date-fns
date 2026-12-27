@@ -27,6 +27,8 @@ export interface IsThisHourOptions extends ContextOptions<Date> {}
  * // is 25 September 2014 18:00:00 in this hour?
  * const result = isThisHour(new Date(2014, 8, 25, 18))
  * //=> true
+ *
+ * @ensures invalid: implies(date instanceof Date && Number.isNaN(+date), !result)
  */
 export function isThisHour(
   date: DateArg<Date> & {},

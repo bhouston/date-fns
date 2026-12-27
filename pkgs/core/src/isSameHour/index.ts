@@ -1,4 +1,4 @@
-import { normalizeDates } from "../_lib/normalizeDates/index.ts";
+import { normalizeDate } from "../_lib/normalizeDate/index.ts";
 import { startOfHour } from "../startOfHour/index.ts";
 import type { ContextOptions, DateArg } from "../types.ts";
 
@@ -30,16 +30,16 @@ export interface IsSameHourOptions extends ContextOptions<Date> {}
  * // Are 4 September 2014 06:00:00 and 5 September 06:00:00 in the same hour?
  * const result = isSameHour(new Date(2014, 8, 4, 6, 0), new Date(2014, 8, 5, 6, 0))
  * //=> false
+ *
+ * @ensures invalid: implies(dateLeft instanceof Date && Number.isNaN(+dateLeft), !result)
+ * @ensures otherInvalid: implies(dateRight instanceof Date && Number.isNaN(+dateRight), !result)
  */
 export function isSameHour(
   dateLeft: DateArg<Date> & {},
   dateRight: DateArg<Date> & {},
   options?: IsSameHourOptions | undefined,
 ): boolean {
-  const [dateLeft_, dateRight_] = normalizeDates(
-    options?.in,
-    dateLeft,
-    dateRight,
-  );
+  const dateLeft_ = normalizeDate(options?.in, dateLeft, dateRight, dateLeft);
+  const dateRight_ = normalizeDate(options?.in, dateLeft, dateRight, dateRight);
   return +startOfHour(dateLeft_) === +startOfHour(dateRight_);
 }

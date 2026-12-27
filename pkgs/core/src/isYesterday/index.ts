@@ -27,6 +27,8 @@ export interface IsYesterdayOptions extends ContextOptions<Date> {}
  * // If today is 6 October 2014, is 5 October 14:00:00 yesterday?
  * const result = isYesterday(new Date(2014, 9, 5, 14, 0))
  * //=> true
+ *
+ * @ensures invalid: implies(date instanceof Date && Number.isNaN(+date), !result)
  */
 export function isYesterday(
   date: DateArg<Date> & {},

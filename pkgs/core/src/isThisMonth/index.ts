@@ -26,6 +26,8 @@ export interface IsThisMonthOptions extends ContextOptions<Date> {}
  * // If today is 25 September 2014, is 15 September 2014 in this month?
  * const result = isThisMonth(new Date(2014, 8, 15))
  * //=> true
+ *
+ * @ensures invalid: implies(date instanceof Date && Number.isNaN(+date), !result)
  */
 export function isThisMonth(
   date: DateArg<Date> & {},
