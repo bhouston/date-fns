@@ -15,6 +15,8 @@ export interface GetDaysInMonthOptions extends ContextOptions<Date> {}
  * @description
  * Get the number of days in a month of the given date, considering the context if provided.
  *
+ * If the time zone skips the last day of the month, return the preceding day number.
+ *
  * @param date - The given date
  * @param options - An object with options
  *
@@ -35,5 +37,11 @@ export function getDaysInMonth(
   const lastDayOfMonth = constructFrom(_date, 0);
   lastDayOfMonth.setFullYear(year, monthIndex + 1, 0);
   lastDayOfMonth.setHours(0, 0, 0, 0);
+
+  // A skipped final day rolls forward to the first of the next month.
+  if (lastDayOfMonth.getDate() === 1) {
+    lastDayOfMonth.setFullYear(year, monthIndex + 1, -1);
+  }
+
   return lastDayOfMonth.getDate();
 }
