@@ -1,5 +1,5 @@
 import { tz } from "@date-fns/tz";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import type { ContextOptions, DateArg } from "../types.ts";
 import { getDaysInMonth } from "./index.ts";
 
@@ -32,6 +32,19 @@ describe("getDaysInMonth", () => {
     const result = getDaysInMonth(new Date(NaN));
     expect(isNaN(result)).toBe(true);
   });
+
+  it.skipIf("window" in globalThis)(
+    "handles a time zone that skipped the last day of the month",
+    { concurrent: false },
+    () => {
+      vi.stubEnv("TZ", "Asia/Manila");
+      try {
+        expect(getDaysInMonth(new Date(1844, 11, 10))).toBe(30);
+      } finally {
+        vi.unstubAllEnvs();
+      }
+    },
+  );
 
   describe("context", () => {
     it("allows to specify the context", () => {
