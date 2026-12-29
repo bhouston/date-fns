@@ -31,6 +31,9 @@ export interface SetMonthOptions<
  * // Set February to 1 September 2014:
  * const result = setMonth(new Date(2014, 8, 1), 1)
  * //=> Sat Feb 01 2014 00:00:00
+ *
+ * @ensures invalid: implies(date instanceof Date && Number.isNaN(+date), Number.isNaN(+result))
+ * @ensures invalidUnit: implies(Number.isNaN(month), Number.isNaN(+result))
  */
 export function setMonth<
   DateType extends Date,
