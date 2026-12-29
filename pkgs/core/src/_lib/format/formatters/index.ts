@@ -1,3 +1,4 @@
+import type { int } from "@verifyscript/core";
 import { getDayOfYear } from "../../../getDayOfYear/index.ts";
 import { getISOWeek } from "../../../getISOWeek/index.ts";
 import { getISOWeekYear } from "../../../getISOWeekYear/index.ts";
@@ -766,7 +767,11 @@ export const formatters: { [token: string]: Formatter } = {
   },
 };
 
-function formatTimezoneShort(offset: number, delimiter: string = ""): string {
+/**
+ * @requires offset >= -1440 && offset <= 1440
+ * @ensures result.startsWith(offset > 0 ? "-" : "+")
+ */
+function formatTimezoneShort(offset: int, delimiter: string = ""): string {
   const sign = offset > 0 ? "-" : "+";
   const absOffset = Math.abs(offset);
   const hours = Math.trunc(absOffset / 60);
@@ -788,7 +793,12 @@ function formatTimezoneWithOptionalMinutes(
   return formatTimezone(offset, delimiter);
 }
 
-function formatTimezone(offset: number, delimiter: string = ""): string {
+/**
+ * @requires offset >= -1440 && offset <= 1440
+ * @ensures result.startsWith(offset > 0 ? "-" : "+")
+ * @ensures result.length >= 5 + delimiter.length
+ */
+function formatTimezone(offset: int, delimiter: string = ""): string {
   const sign = offset > 0 ? "-" : "+";
   const absOffset = Math.abs(offset);
   const hours = addLeadingZeros(Math.trunc(absOffset / 60), 2);
