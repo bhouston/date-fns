@@ -25,6 +25,10 @@ export function isProtectedWeekYearToken(token: string) {
   return weekYearTokenRE.test(token);
 }
 
+/**
+ * @requires token.length > 0
+ * @ensures token !== "D" && token !== "DD" && token !== "YY" && token !== "YYYY"
+ */
 export function warnOrThrowProtectedError(
   token: string,
   format: string,

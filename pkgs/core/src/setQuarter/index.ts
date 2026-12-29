@@ -30,6 +30,9 @@ export interface SetQuarterOptions<
  * // Set the 2nd quarter to 2 July 2014:
  * const result = setQuarter(new Date(2014, 6, 2), 2)
  * //=> Wed Apr 02 2014 00:00:00
+ *
+ * @ensures invalid: implies(date instanceof Date && Number.isNaN(+date), Number.isNaN(+result))
+ * @ensures invalidUnit: implies(Number.isNaN(quarter), Number.isNaN(+result))
  */
 export function setQuarter<
   DateType extends Date,
