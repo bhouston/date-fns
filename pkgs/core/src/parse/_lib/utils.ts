@@ -134,9 +134,17 @@ export function dayPeriodEnumToHours(dayPeriod: LocaleDayPeriod): uint8 {
   }
 }
 
+/**
+ * @requires twoDigitYear >= 0 && twoDigitYear <= 99
+ * @requires currentYear >= -271822 && currentYear <= 275760
+ * @ensures implies(currentYear > 0, result > 0)
+ * @ensures implies(currentYear > 50, result >= currentYear - 50 && result < currentYear + 50)
+ * @ensures implies(currentYear <= -50, result > currentYear - 50 && result <= currentYear + 50)
+ * @ensures implies(currentYear <= 0, result <= 0)
+ */
 export function normalizeTwoDigitYear(
-  twoDigitYear: number,
-  currentYear: number,
+  twoDigitYear: int,
+  currentYear: int,
 ): number {
   const isCommonEra = currentYear > 0;
   // Absolute number of the current year:

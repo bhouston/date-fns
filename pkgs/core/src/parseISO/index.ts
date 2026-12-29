@@ -1,3 +1,4 @@
+import type { int } from "@verifyscript/core";
 import {
   millisecondsInHour,
   millisecondsInMinute,
@@ -215,7 +216,10 @@ function parseDate(dateString: string, year: number): Date {
   }
 }
 
-function parseDateUnit(value: string): number {
+/**
+ * @ensures implies(value === undefined || value.length === 0, result === 1)
+ */
+function parseDateUnit(value: string | undefined): number {
   return value ? parseInt(value) : 1;
 }
 
@@ -257,6 +261,10 @@ function parseTimezone(timezoneString: string): number {
   return sign * (hours * millisecondsInHour + minutes * millisecondsInMinute);
 }
 
+/**
+ * @fresh
+ * @ensures implies(Number.isNaN(isoWeekYear), Number.isNaN(+result))
+ */
 function dayOfISOWeekYear(
   isoWeekYear: number,
   week: number,
@@ -275,7 +283,10 @@ function dayOfISOWeekYear(
 // February is null to handle the leap year (using ||)
 const daysInMonths = [31, null, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 
-function isLeapYearIndex(year: number): boolean {
+/**
+ * @ensures result === (year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0))
+ */
+function isLeapYearIndex(year: int): boolean {
   return year % 400 === 0 || (year % 4 === 0 && year % 100 !== 0);
 }
 
@@ -288,14 +299,28 @@ function validateDate(year: number, month: number, date: number): boolean {
   );
 }
 
-function validateDayOfYearDate(year: number, dayOfYear: number): boolean {
+/**
+ * @ensures implies(result, dayOfYear >= 1 && dayOfYear <= 366)
+ * @ensures implies(dayOfYear >= 1 && dayOfYear <= 365, result)
+ * @ensures implies(dayOfYear === 366, result === (year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0)))
+ */
+function validateDayOfYearDate(year: int, dayOfYear: number): boolean {
   return dayOfYear >= 1 && dayOfYear <= (isLeapYearIndex(year) ? 366 : 365);
 }
 
+/**
+ * @ensures implies(result, week >= 1 && week <= 53 && day >= 0 && day <= 6)
+ * @ensures implies(week >= 1 && week <= 53 && day >= 0 && day <= 6, result)
+ */
 function validateWeekDate(_year: number, week: number, day: number): boolean {
   return week >= 1 && week <= 53 && day >= 0 && day <= 6;
 }
 
+/**
+ * @ensures range: implies(result, hours >= 0 && hours < 25 && minutes >= 0 && minutes < 60 && seconds >= 0 && seconds < 60)
+ * @ensures midnight: implies(hours === 24, result === (minutes === 0 && seconds === 0))
+ * @ensures ordinary: implies(hours >= 0 && hours < 24 && minutes >= 0 && minutes < 60 && seconds >= 0 && seconds < 60, result)
+ */
 function validateTime(
   hours: number,
   minutes: number,
@@ -315,6 +340,9 @@ function validateTime(
   );
 }
 
+/**
+ * @ensures minutesOnly: result === (minutes >= 0 && minutes <= 59)
+ */
 function validateTimezone(_hours: number, minutes: number): boolean {
   return minutes >= 0 && minutes <= 59;
 }

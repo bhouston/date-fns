@@ -93,6 +93,9 @@ export function differenceInDays(
 // for accurate equality comparisons of UTC timestamps that end up
 // having the same representation in local time, e.g. one hour before
 // DST ends vs. the instant that DST ends.
+/**
+ * @ensures Number.isNaN(result) || result === -1 || result === 0 || result === 1
+ */
 function compareLocalAsc(laterDate: Date, earlierDate: Date): number {
   const diff =
     laterDate.getFullYear() - earlierDate.getFullYear() ||

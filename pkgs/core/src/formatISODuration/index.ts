@@ -23,6 +23,14 @@ import type { Duration } from "../types.ts";
  *   seconds: 0
  * })
  * //=> 'P39Y2M20DT0H0M0S'
+ *
+ * @requires Number.isSafeInteger(duration.years ?? 0)
+ * @requires Number.isSafeInteger(duration.months ?? 0)
+ * @requires Number.isSafeInteger(duration.days ?? 0)
+ * @requires Number.isSafeInteger(duration.hours ?? 0)
+ * @requires Number.isSafeInteger(duration.minutes ?? 0)
+ * @requires Number.isSafeInteger(duration.seconds ?? 0)
+ * @ensures result.startsWith("P") && result.endsWith("S") && result.includes("DT")
  */
 export function formatISODuration(duration: Duration): string {
   const {

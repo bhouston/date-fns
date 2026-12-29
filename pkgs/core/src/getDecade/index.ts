@@ -23,6 +23,9 @@ export interface GetDecadeOptions extends ContextOptions<Date> {}
  * // Which decade belongs 27 November 1942?
  * const result = getDecade(new Date(1942, 10, 27))
  * //=> 1940
+ *
+ * @ensures implies(date instanceof Date && Number.isNaN(+date), Number.isNaN(result))
+ * @ensures Number.isNaN(result) || (Number.isInteger(result) && result >= -271830 && result <= 275760)
  */
 export function getDecade(
   date: DateArg<Date> & {},
