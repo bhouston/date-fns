@@ -8183,7 +8183,7 @@
     "@date-fns/tz": "workspace:*",
     "@date-fns/utc": "workspace:*",
     "@octokit/core": "^3.6.0",
-    "@verifyscript/core": "0.0.20",
+    "@verifyscript/core": "0.0.21",
     "@size-limit/esbuild": "^11.2.0",
     "@size-limit/file": "^11.2.0",
     "@types/lodash": "^4.17.20",
