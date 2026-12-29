@@ -1,4 +1,4 @@
-import type { float64 } from "@rattlescript/core";
+import type { float64 } from "@verifyscript/core";
 import { addDays } from "../addDays/index.ts";
 import { getISODay } from "../getISODay/index.ts";
 import { toDate } from "../toDate/index.ts";

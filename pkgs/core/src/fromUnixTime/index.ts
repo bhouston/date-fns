@@ -1,4 +1,4 @@
-import type { float64 } from "@rattlescript/core";
+import type { float64 } from "@verifyscript/core";
 import { toDate } from "../toDate/index.ts";
 import type { ContextOptions } from "../types.ts";
 

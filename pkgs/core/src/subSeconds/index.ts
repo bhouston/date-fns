@@ -1,4 +1,4 @@
-import type { float64 } from "@rattlescript/core";
+import type { float64 } from "@verifyscript/core";
 import { addSeconds } from "../addSeconds/index.ts";
 import type { ContextOptions, DateArg } from "../types.ts";
 

@@ -1,4 +1,4 @@
-import type { int, uint8 } from "@rattlescript/core";
+import type { int, uint8 } from "@verifyscript/core";
 import type { LocaleDayPeriod } from "../../locale/types.ts";
 import {
   millisecondsInHour,

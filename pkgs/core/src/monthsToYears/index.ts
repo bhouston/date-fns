@@ -1,4 +1,4 @@
-import type { int } from "@rattlescript/core";
+import type { int } from "@verifyscript/core";
 import { monthsInYear } from "../constants/index.ts";
 
 /**

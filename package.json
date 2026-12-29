@@ -3,11 +3,15 @@
   "version": "0.0.0",
   "private": true,
   "description": "date-fns monorepo root",
+  "scripts": {
+    "verify": "vsc -p pkgs/core/tsconfig.json"
+  },
   "devDependencies": {
     "@typescript/native-preview": "7.0.0-dev.20260421.2",
     "oxfmt": "^0.50.0",
     "oxlint": "^1.65.0",
     "oxlint-tsgolint": "^0.22.1",
-    "vitest": "^4.1.6"
+    "vitest": "^4.1.6",
+    "verifyscript": "0.0.19"
   }
 }

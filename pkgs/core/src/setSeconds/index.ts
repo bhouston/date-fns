@@ -1,4 +1,4 @@
-import type { int } from "@rattlescript/core";
+import type { int } from "@verifyscript/core";
 import { toDate } from "../toDate/index.ts";
 import type { ContextOptions, DateArg } from "../types.ts";
 
