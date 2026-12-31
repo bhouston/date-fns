@@ -29,6 +29,8 @@ import type { Duration } from "../types.ts";
  * // 3 months in milliseconds
  * milliseconds({ months: 3 })
  * //=> 7889238000
+ *
+ * @ensures zero: implies(!years && !months && !weeks && !days && !hours && !minutes && !seconds, result === 0)
  */
 export function milliseconds({
   years,

@@ -51,6 +51,9 @@ export interface SubOptions<
  *   seconds: 30
  * })
  * //=> Mon Sep 1 2014 10:19:50
+ *
+ * @fresh
+ * @ensures invalid: implies(date instanceof Date && Number.isNaN(+date), Number.isNaN(+result))
  */
 export function sub<DateType extends Date, ResultDate extends Date = DateType>(
   date: DateArg<DateType>,

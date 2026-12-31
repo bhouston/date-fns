@@ -21,6 +21,8 @@
  * // For the invalid date:
  * const result = isExists(2018, 1, 31)
  * //=> false
+ *
+ * @ensures range: implies(result, month >= 0 && month <= 11 && day >= 1 && day <= 31)
  */
 export function isExists(year: number, month: number, day: number): boolean {
   const date = new Date(year, month, day);

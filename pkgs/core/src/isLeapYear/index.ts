@@ -20,6 +20,8 @@ export interface IsLeapYearOptions extends ContextOptions<Date> {}
  * // Is 1 September 2012 in the leap year?
  * const result = isLeapYear(new Date(2012, 8, 1))
  * //=> true
+ *
+ * @ensures invalid: implies(date instanceof Date && Number.isNaN(+date), !result)
  */
 export function isLeapYear(
   date: DateArg<Date> & {},

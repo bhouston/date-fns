@@ -24,6 +24,9 @@ export interface GetDaysInYearOptions extends ContextOptions<Date> {}
  * // How many days are in 2012?
  * const result = getDaysInYear(new Date(2012, 0, 1))
  * //=> 366
+ *
+ * @ensures invalid: implies(date instanceof Date && Number.isNaN(+date), Number.isNaN(result))
+ * @ensures range: Number.isNaN(result) || result === 365 || result === 366
  */
 export function getDaysInYear(
   date: DateArg<Date> & {},
