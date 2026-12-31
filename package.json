@@ -4,7 +4,7 @@
   "private": true,
   "description": "date-fns monorepo root",
   "scripts": {
-    "verify": "vsc -p pkgs/core/tsconfig.json"
+    "verify": "vsc"
   },
   "devDependencies": {
     "@typescript/native-preview": "7.0.0-dev.20260421.2",
@@ -12,6 +12,6 @@
     "oxlint": "^1.65.0",
     "oxlint-tsgolint": "^0.22.1",
     "vitest": "^4.1.6",
-    "verifyscript": "0.0.21"
+    "verifyscript": "0.0.24"
   }
 }
