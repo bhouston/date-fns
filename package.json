@@ -12,6 +12,6 @@
     "oxlint": "^1.65.0",
     "oxlint-tsgolint": "^0.22.1",
     "vitest": "^4.1.6",
-    "verifyscript": "0.0.24"
+    "verifyscript": "0.0.26"
   }
 }
