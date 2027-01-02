@@ -1,3 +1,4 @@
+import type { int } from "@verifyscript/core";
 import { toDate } from "../toDate/index.ts";
 import type { ContextOptions, DateArg } from "../types.ts";
 
@@ -29,6 +30,10 @@ export interface LastDayOfQuarterOptions<
  * // The last day of a quarter for 2 September 2014 11:55:00:
  * const result = lastDayOfQuarter(new Date(2014, 8, 2, 11, 55, 0))
  * //=> Tue Sep 30 2014 00:00:00
+ *
+ * @fresh
+ * @requires date instanceof Date && Math.abs(+date) <= 8.6e15
+ * @ensures Number.isFinite(+result)
  */
 export function lastDayOfQuarter<
   DateType extends Date,
@@ -38,8 +43,9 @@ export function lastDayOfQuarter<
   options?: LastDayOfQuarterOptions<ResultDate> | undefined,
 ): ResultDate {
   const date_ = toDate(date, options?.in);
-  const currentMonth = date_.getMonth();
-  const month = currentMonth - (currentMonth % 3) + 3;
+  const currentMonth: int = date_.getMonth();
+  const month: int = currentMonth - (currentMonth % 3) + 3;
+  /** @assert month % 3 === 0 && currentMonth < month && month <= currentMonth + 3 */
   date_.setMonth(month, 0);
   date_.setHours(0, 0, 0, 0);
   return date_;

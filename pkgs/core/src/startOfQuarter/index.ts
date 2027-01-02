@@ -1,3 +1,4 @@
+import type { int } from "@verifyscript/core";
 import { toDate } from "../toDate/index.ts";
 import type { ContextOptions, DateArg } from "../types.ts";
 
@@ -29,6 +30,10 @@ export interface StartOfQuarterOptions<
  * // The start of a quarter for 2 September 2014 11:55:00:
  * const result = startOfQuarter(new Date(2014, 8, 2, 11, 55, 0))
  * //=> Tue Jul 01 2014 00:00:00
+ *
+ * @fresh
+ * @requires date instanceof Date && Math.abs(+date) <= 8.6e15
+ * @ensures Number.isFinite(+result)
  */
 export function startOfQuarter<
   DateType extends Date,
@@ -38,8 +43,9 @@ export function startOfQuarter<
   options?: StartOfQuarterOptions<ResultDate> | undefined,
 ): ResultDate {
   const _date = toDate(date, options?.in);
-  const currentMonth = _date.getMonth();
-  const month = currentMonth - (currentMonth % 3);
+  const currentMonth: int = _date.getMonth();
+  const month: int = currentMonth - (currentMonth % 3);
+  /** @assert month % 3 === 0 && month <= currentMonth && currentMonth < month + 3 */
   _date.setMonth(month, 1);
   _date.setHours(0, 0, 0, 0);
   return _date;
